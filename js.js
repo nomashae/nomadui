@@ -3,7 +3,7 @@
 
   var C = {
     main: 'https://www.nomashae.org',
-    eservices: 'https://citizen.nomashae.org',
+    eservices: 'https://eservices.nomashae.org',
     ministries: 'https://ministries.nomashae.org',
     assets: 'https://assets.nomashae.org',
     sitemap: 'https://sitemap.nomashae.org',

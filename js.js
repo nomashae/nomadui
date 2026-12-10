@@ -78,7 +78,9 @@
       + '<div class="footer-col"><h4>Republic of Nomashae</h4>' + l(C.main, 'fa-solid fa-globe', 'Main Website', 1) + l(C.sitemap, 'fa-solid fa-sitemap', 'View full Site Map', 1) + '</div>'
       + '<div class="footer-col"><h4>Socials</h4>' + l(C.discord, 'fa-brands fa-discord', 'Discord', 1) + l(C.twitter, 'fa-brands fa-twitter', 'Twitter', 1) + l(C.youtube, 'fa-brands fa-youtube', 'YouTube', 1) + '</div>'
       + '<div class="footer-col"><h4>Contact</h4>' + l(C.contact, 'fa-solid fa-comments', 'Official contact page') + l('mailto:' + C.email, 'fa-solid fa-inbox', C.email) + '</div>'
-      + el.innerHTML  });
+      + el.innerHTML
+      + '</div><div class="footer-bottom">Nomad UI, the design language of this site, may be remixed and reused. Any remix must state "Using Nomad UI" and must not be presented as an official government page.</div></footer>';
+  });
 
   // ---- Layout ----
 
@@ -201,51 +203,20 @@
     return '<img src="' + logo(dark ? 'grey' : 'dark') + '" alt="eServices" class="inline-logo"' + (dark ? '' : ' data-nm-logo') + '>';
   });
 
-  // Default: filters elements matching "for" by all their text.
-  // With titles: filters whole tiles, matching their titles only.
+  // Filters any elements matching the "for" selector by their text content
   def('nm-search', function (el) {
-    var titles = has(el, 'titles');
-    return '<div class="search" data-for="' + esc(g(el, 'for', titles ? '.tile' : '.archive')) + '"' + (titles ? ' data-titles' : '')
-      + pass(el, ['for', 'placeholder', 'empty', 'titles']) + '><div class="search-field"><i class="fa-solid fa-magnifying-glass"></i>'
+    return '<div class="search" data-for="' + esc(g(el, 'for', '.archive')) + '"' + pass(el, ['for', 'placeholder', 'empty']) + '><div class="search-field"><i class="fa-solid fa-magnifying-glass"></i>'
       + '<input type="search" placeholder="' + esc(g(el, 'placeholder', 'Search')) + '" aria-label="Search" autocomplete="off"></div>'
       + '<p class="search-empty" hidden>' + esc(g(el, 'empty', 'Nothing matches your search.')) + '</p></div>';
   }, function (box) {
-    var input = box.querySelector('input'), empty = box.querySelector('.search-empty');
-    var sel = box.getAttribute('data-for'), titles = box.hasAttribute('data-titles');
-
+    var input = box.querySelector('input'), empty = box.querySelector('.search-empty'), sel = box.getAttribute('data-for');
     input.addEventListener('input', function () {
       var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
       [].forEach.call(document.querySelectorAll(sel), function (n) {
-        var part = (titles && n.querySelector('.tile-name')) || n;
-        var t = part.textContent.toLowerCase();
-        var ok = words.every(function (w) { return t.indexOf(w) > -1; });
-        n.style.display = ok ? '' : 'none';
-        if (ok) shown++;
+        var t = n.textContent.toLowerCase(), ok = words.every(function (w) { return t.indexOf(w) > -1; });
+        n.style.display = ok ? '' : 'none'; if (ok) shown++;
       });
       empty.hidden = shown > 0 || !words.length;
-    });
-  });
-
-    input.addEventListener('input', function () {
-      var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
-      if (hits) hits.replaceChildren();
-      [].forEach.call(document.querySelectorAll(sel), function (n) {
-        var title = hits && n.querySelector('.tile-name');
-        if (hits && !title) return;
-        var t = (title || n).textContent.toLowerCase();
-        var ok = words.every(function (w) { return t.indexOf(w) > -1; });
-        if (!hits) n.style.display = ok ? '' : 'none';
-        else if (ok && words.length) hits.appendChild(hit(n, title.textContent));
-        if (ok) shown++;
-      });
-      if (hits) hits.hidden = !hits.children.length;
-      empty.hidden = shown > 0 || !words.length;
-    });
-
-    // Enter opens the first result
-    if (hits) input.addEventListener('keydown', function (e) {
-      var first = e.key === 'Enter' && hits.querySelector('a');
-      if (first) { e.preventDefault(); first.click(); }
     });
   });
 

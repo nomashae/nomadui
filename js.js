@@ -202,29 +202,29 @@
   });
 
   // Default: filters elements matching "for" by all their text.
-  // With icons: matches tile titles only and lists the results as icon links.
+  // With titles: filters whole tiles, matching their titles only.
   def('nm-search', function (el) {
-    var icons = has(el, 'icons');
-    return '<div class="search" data-for="' + esc(g(el, 'for', icons ? '.tile' : '.archive')) + '"' + (icons ? ' data-icons' : '')
-      + pass(el, ['for', 'placeholder', 'empty', 'icons']) + '><div class="search-field"><i class="fa-solid fa-magnifying-glass"></i>'
+    var titles = has(el, 'titles');
+    return '<div class="search" data-for="' + esc(g(el, 'for', titles ? '.tile' : '.archive')) + '"' + (titles ? ' data-titles' : '')
+      + pass(el, ['for', 'placeholder', 'empty', 'titles']) + '><div class="search-field"><i class="fa-solid fa-magnifying-glass"></i>'
       + '<input type="search" placeholder="' + esc(g(el, 'placeholder', 'Search')) + '" aria-label="Search" autocomplete="off"></div>'
-      + (icons ? '<div class="search-hits" hidden></div>' : '')
       + '<p class="search-empty" hidden>' + esc(g(el, 'empty', 'Nothing matches your search.')) + '</p></div>';
   }, function (box) {
-    var input = box.querySelector('input'), empty = box.querySelector('.search-empty'), sel = box.getAttribute('data-for');
-    var hits = box.querySelector('.search-hits');
+    var input = box.querySelector('input'), empty = box.querySelector('.search-empty');
+    var sel = box.getAttribute('data-for'), titles = box.hasAttribute('data-titles');
 
-    // Copies the tile's icon (or flag) and title into a small result link
-    function hit(tile, name) {
-      var href = tile.getAttribute('href'), a = document.createElement(href ? 'a' : 'div');
-      var lead = tile.querySelector('.tile-icon'), label = document.createElement('span');
-      a.className = 'search-hit';
-      if (href) a.href = href;
-      if (lead) a.appendChild(lead.cloneNode(true));
-      label.textContent = name;
-      a.appendChild(label);
-      return a;
-    }
+    input.addEventListener('input', function () {
+      var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+      [].forEach.call(document.querySelectorAll(sel), function (n) {
+        var part = (titles && n.querySelector('.tile-name')) || n;
+        var t = part.textContent.toLowerCase();
+        var ok = words.every(function (w) { return t.indexOf(w) > -1; });
+        n.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      empty.hidden = shown > 0 || !words.length;
+    });
+  });
 
     input.addEventListener('input', function () {
       var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;

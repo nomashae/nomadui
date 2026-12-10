@@ -79,7 +79,7 @@
       + '<div class="footer-col"><h4>Socials</h4>' + l(C.discord, 'fa-brands fa-discord', 'Discord', 1) + l(C.twitter, 'fa-brands fa-twitter', 'Twitter', 1) + l(C.youtube, 'fa-brands fa-youtube', 'YouTube', 1) + '</div>'
       + '<div class="footer-col"><h4>Contact</h4>' + l(C.contact, 'fa-solid fa-comments', 'Official contact page') + l('mailto:' + C.email, 'fa-solid fa-inbox', C.email) + '</div>'
       + el.innerHTML
-      + '</div><div class="footer-bottom">Nomad UI, the design language of this site, may be remixed and reused. Any remix must state "Using Nomad UI" and must not be presented as an official government page.</div></footer>';
+      + '</div></footer>';
   });
 
   // ---- Layout ----

@@ -213,7 +213,7 @@
     input.addEventListener('input', function () {
       var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
       [].forEach.call(document.querySelectorAll(sel), function (n) {
-        var t = n.textContent.toLowerCase(), ok = words.every(function (w) { return t.indexOf(w) > -1; });
+        var t = (n.querySelector('.tile-name') || n).textContent.toLowerCase(), ok = words.every(function (w) { return t.indexOf(w) > -1; });
         n.style.display = ok ? '' : 'none'; if (ok) shown++;
       });
       empty.hidden = shown > 0 || !words.length;

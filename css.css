@@ -306,6 +306,12 @@ footer { background: var(--ink); color: #a9aab0; margin-top: auto; }
 .search-field input:focus { outline: none; background: var(--card); box-shadow: inset 0 0 0 2px var(--primary); }
 .search-empty { margin: 10px 0 0; font-size: 14px; color: var(--text-dim); }
 .search-empty[hidden] { display: none; }
+.search-hits { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin-top: 10px; }
+.search-hits[hidden] { display: none; }
+.search .search-hit, .main .search .search-hit:visited { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 8px; background: var(--subtle); border-radius: var(--radius); color: var(--head); text-align: center; text-decoration: none; font-size: 12.5px; font-weight: 600; line-height: 1.35; }
+.search a.search-hit:hover { background: var(--subtle-2); color: var(--link); }
+.search-hit .tile-icon { margin: 0; justify-content: center; }
+.search-hit .tile-icon > i { font-size: 28px; }
 
 /* Responsive layout */
 @media (max-width: 1080px) {
